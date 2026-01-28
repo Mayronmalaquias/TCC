@@ -1,0 +1,11 @@
+# Para rodar o Honeypot de forma isolada
+version: '3.8'
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    ports:
+      - "2222:2222" # Porta SSH falsa
+      - "2223:2223" # Porta Telnet falsa
+    volumes:
+      - ./logs:/cowrie/cowrie-git/var/log/cowrie
+    restart: always
